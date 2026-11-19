@@ -1,4 +1,4 @@
-import assert from "node:assert/strict";
+﻿import assert from "node:assert/strict";
 
 let jumlah = 0;
 try {
@@ -44,10 +44,12 @@ try {
   for (const path of aset) {
     const r = await baca(path);
     assert.equal(r.status, 200, path);
-    assert.match(
-      r.headers.get("content-type") ?? "",
-      path.endsWith(".css") ? /text\/css/ : /javascript/,
-    );
+    const tipeKonten = path.endsWith(".css")
+      ? /text\/css/
+      : path.endsWith(".svg")
+        ? /image\/svg\+xml/
+        : /javascript/;
+    assert.match(r.headers.get("content-type") ?? "", tipeKonten);
   }
   lulus("aset JavaScript dan CSS");
   for (const [path, status] of [

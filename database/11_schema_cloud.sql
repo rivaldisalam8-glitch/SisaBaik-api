@@ -1,4 +1,4 @@
-BEGIN;
+
 CREATE TABLE pengguna (
  id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
  nama_lengkap VARCHAR(100) NOT NULL,
@@ -6,8 +6,11 @@ CREATE TABLE pengguna (
  peran VARCHAR(20) NOT NULL
  CHECK (peran IN ('penyedia', 'pembeli')),
  aktif BOOLEAN NOT NULL DEFAULT TRUE,
+ kata_sandi_hash TEXT,
+ versi_token INTEGER NOT NULL DEFAULT 0 CHECK (versi_token >= 0),
  dibuat_pada TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
 CREATE TABLE penyedia (
  id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
  pengguna_id BIGINT NOT NULL UNIQUE
@@ -20,6 +23,7 @@ CREATE TABLE penyedia (
  CHECK (status_verifikasi IN ('menunggu', 'terverifikasi', 'ditolak')),
  dibuat_pada TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
 CREATE TABLE penawaran (
  id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
  penyedia_id BIGINT NOT NULL
@@ -39,6 +43,7 @@ CREATE TABLE penawaran (
  CONSTRAINT ck_penawaran_waktu
  CHECK (berakhir_pada > dibuat_pada)
 );
+
 CREATE TABLE pesanan (
  id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
  pembeli_id BIGINT NOT NULL
@@ -59,6 +64,7 @@ CREATE TABLE pesanan (
  dibuat_pada TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
  CONSTRAINT uq_pesanan_id_penyedia UNIQUE (id, penyedia_id)
 );
+
 CREATE TABLE detail_pesanan (
  pesanan_id BIGINT NOT NULL,
  penawaran_id BIGINT NOT NULL,
@@ -83,6 +89,7 @@ CREATE TABLE detail_pesanan (
  REFERENCES penawaran(id, penyedia_id)
  ON UPDATE CASCADE ON DELETE RESTRICT
 );
+
 CREATE TABLE pengambilan (
  id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
  pesanan_id BIGINT NOT NULL UNIQUE
@@ -95,10 +102,10 @@ CREATE TABLE pengambilan (
  CHECK (status IN ('terjadwal', 'diambil', 'gagal')),
  CHECK (diambil_pada IS NULL OR diambil_pada >= jadwal_pada)
 );
+
 CREATE INDEX idx_penawaran_penyedia ON penawaran(penyedia_id);
 CREATE INDEX idx_penawaran_status_berakhir
  ON penawaran(status, berakhir_pada);
 CREATE INDEX idx_pesanan_pembeli ON pesanan(pembeli_id);
 CREATE INDEX idx_pesanan_penyedia ON pesanan(penyedia_id);
 CREATE INDEX idx_detail_penawaran ON detail_pesanan(penawaran_id);
-COMMIT;

@@ -1,4 +1,4 @@
-import { randomBytes } from "node:crypto";
+﻿import { randomBytes } from "node:crypto";
 import { pool } from "../db/pool.js";
 import { transaksi } from "../db/transaksi.js";
 import { HttpError, metaHalaman } from "../lib/api.js";
@@ -18,15 +18,15 @@ function buatKodePengambilan() {
 
   if (pengguna.peran === "penyedia") {
     if (row.status === "menunggu-konfirmasi") {
-      return ["konfirmasi", "tolak"];
+      return ["konfirmasi", "tolak", "batal"];
     }
 
     if (row.status === "dikonfirmasi") {
-      return ["siap"];
+      return ["siap", "batal"];
     }
 
     if (row.status === "siap-diambil") {
-      return ["selesai"];
+      return ["selesai", "batal"];
     }
   }
 

@@ -1,4 +1,4 @@
-<script setup>
+﻿<script setup>
 import Ikon from "../components/Ikon.vue";
 import AksiPesanan from "../components/AksiPesanan.vue";
 import { formatWaktu } from "../lib/tampilan.js";
@@ -46,14 +46,7 @@ function terubah(p) {
       >
         <Ikon nama="ulang" />Perbarui status
       </button>
-<button
-  type="button"
-  class="button-danger-outline"
-  :disabled="sibuk"
-  @click="handleBatal"
->
-  Batalkan Pesanan
-</button>
+
     </div>
     <StatusBaca :sibuk="sibuk" :error="error" @ulang="muat" />
     <article v-if="data" class="order-detail">
@@ -113,7 +106,7 @@ function terubah(p) {
               <strong>{{ item.nama }}</strong
               ><span
                 >
-                {{ item.kuantitas }} {{ item.satuan }} ×
+                {{ item.kuantitas }} {{ item.satuan }} Ã—
                 {{ formatRupiah(item.hargaSatuan) }}
                 </span>
             </div>

@@ -1,4 +1,4 @@
-<script setup>
+﻿<script setup>
 import { ref, watch, onUnmounted, nextTick } from "vue";
 import { api, pesanError } from "../lib/api.js";
 import { formatRupiah } from "../lib/tampilan.js";
@@ -129,6 +129,17 @@ async function kirim(aksi) {
     Catat pengambilan & pembayaran
   </button>
 
+  <!-- Tombol Batalkan Pesanan untuk Pembeli -->
+  <button
+    v-if="props.pesanan.bolehAksi?.includes('batal')"
+    type="button"
+    class="button-danger-outline"
+    :disabled="sibuk || sesi.keluar"
+    @click="buka('batal')"
+  >
+    Batalkan Pesanan
+  </button>
+
 </div>
     <p class="muted" v-else>
       {{
@@ -206,7 +217,7 @@ async function kirim(aksi) {
           >
             {{
               sibuk
-                ? "Memproses…"
+                ? "Memprosesâ€¦"
                 : pilihan === "selesai"
                   ? "Selesaikan serah terima"
                   : pilihan === "tolak"
