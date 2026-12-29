@@ -1,7 +1,7 @@
 ﻿import app from "./src/app.js";
 import { pool } from "./src/db/pool.js";
 
-const HOST = process.env.HOST ?? "127.0.0.1";
+const HOST = process.env.HOST ?? "0.0.0.0";
 const PORT = Number(process.env.PORT ?? 3000);
 
 if (!["127.0.0.1", "0.0.0.0"].includes(HOST)) {
