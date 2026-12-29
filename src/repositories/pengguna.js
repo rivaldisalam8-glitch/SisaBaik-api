@@ -48,7 +48,7 @@ export async function buatPenyedia(data, hash) {
  `INSERT INTO penyedia
  (pengguna_id,nama_usaha,alamat,nomor_telepon,status_verifikasi)
  VALUES ($1,$2,$3,$4,'menunggu')`,
- [u.rows[0].id, data.namaUsaha, data.alamat, data.nomorTelepon],
+ [u.rows[0].id, data.namaUsaha?.trim() || data.namaLengkap, data.alamat?.trim() || "-", data.nomorTelepon?.trim() || "0000000000"],
  );
  const row = await client.query(`${sql} WHERE u.id=$1`, [u.rows[0].id]);
  return row.rows[0];
