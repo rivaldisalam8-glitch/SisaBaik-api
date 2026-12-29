@@ -29,7 +29,8 @@ app.use(
  : false,
  contentSecurityPolicy: {
  directives: {
- upgradeInsecureRequests: melaluiProxy ? [] : null,
+        imgSrc: ["'self'", "data:"],
+        upgradeInsecureRequests: melaluiProxy ? [] : null,
  },
  },
  }),
