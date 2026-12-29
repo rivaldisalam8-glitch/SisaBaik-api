@@ -1,4 +1,4 @@
-<script setup>
+﻿<script setup>
 import { ref, nextTick, onUnmounted } from "vue";
 import { useRouter, useRoute } from "vue-router";
 import { api, pesanError } from "../lib/api.js";
@@ -99,6 +99,12 @@ async function daftar() {
     </div>
 
     <form v-else @submit.prevent="daftar" novalidate>
+      <div v-if="error" ref="ringkasan" tabindex="-1" class="notice notice-error">
+        {{ error }}
+      </div>
+      <ul v-if="Object.keys(errors).length" ref="ringkasan" tabindex="-1" class="notice notice-error">
+        <li v-for="(pesan, field) in errors" :key="field">{{ pesan }}</li>
+      </ul>
       <!-- Contoh input ringkas, sesuaikan dengan file lengkap panduan praktikum -->
       <div>
         <label>Peran Akun</label>
@@ -123,6 +129,21 @@ async function daftar() {
         <label>Konfirmasi Kata Sandi</label>
         <input v-model="form.konfirmasiSandi" type="password" required />
       </div>
+      <template v-if="form.peran === 'penyedia'">
+        <div>
+          <label>Nama Usaha</label>
+          <input v-model.trim="form.namaUsaha" type="text" required />
+        </div>
+        <div>
+          <label>Alamat Usaha</label>
+          <input v-model.trim="form.alamat" type="text" required />
+        </div>
+        <div>
+          <label>Nomor Telepon</label>
+          <input v-model.trim="form.nomorTelepon" type="tel" required />
+        </div>
+      </template>
+
 
       <button type="submit" :disabled="sibuk">
         {{ sibuk ? "Memproses..." : "Daftar Sekarang" }}
